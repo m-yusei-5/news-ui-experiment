@@ -1,4 +1,7 @@
-import { loginAnonymously } from "./firebase.js";
+import { 
+    loginAnonymously,
+    assignPattern
+ } from "./firebase.js";
 
 const startButton = document.getElementById("start_button");
 
@@ -38,7 +41,7 @@ startButton.addEventListener("click", async () => {
         // URLで指定されていればそのパターンを使用
         // 指定がなければランダム
         const patternId = requestedPattern === null
-            ? Math.floor(Math.random() * 4)
+            ? await assignPattern(user.uid)
             : Number(requestedPattern) - 1;
 
         if (!Number.isInteger(patternId) || patternId < 0 || patternId >= 4) {
