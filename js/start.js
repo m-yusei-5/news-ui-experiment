@@ -34,19 +34,7 @@ startButton.addEventListener("click", async () => {
         const user = await loginAnonymously();
         console.log("認証成功：", user.uid);
 
-        // ② URLからパターン番号を取得
-        const params = new URLSearchParams(window.location.search);
-        const requestedPattern = params.get("pattern");
-
-        // URLで指定されていればそのパターンを使用
-        // 指定がなければランダム
-        const patternId = requestedPattern === null
-            ? await assignPattern(user.uid)
-            : Number(requestedPattern) - 1;
-
-        if (!Number.isInteger(patternId) || patternId < 0 || patternId >= 4) {
-            throw new Error("無効なパターン番号です");
-        }
+        const patternId = await assignPattern(user.uid);
 
         const pattern = patterns[patternId];
 
@@ -57,7 +45,7 @@ startButton.addEventListener("click", async () => {
         sessionStorage.setItem("articleSet", pattern[0].set);
 
         // ④ 実験開始情報を記録
-        startExperiment(pattern, patternId);;
+        startExperiment(pattern, patternId);
 
         // ⑤ 1回目のニュース画面へ移動
         window.location.replace(pattern[0].ui + ".html");

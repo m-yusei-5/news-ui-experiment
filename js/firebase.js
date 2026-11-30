@@ -68,7 +68,7 @@ export async function assignPattern(userId) {
     const allocationRef = doc(
         db,
         "experiment_config",
-        "allocation_test"
+        "allocation_main"
     );
 
     // 参加者ごとの割り当て記録
@@ -169,7 +169,7 @@ export async function saveExperimentData() {
         submittedAt: serverTimestamp()
     };
     // 保存先を指定
-    const documentRef = doc(db, "participants", user.uid);
+    const documentRef = doc(db, "participants_main", user.uid);
 
     // Firestoreに保存
     await setDoc(documentRef, data);
