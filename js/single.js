@@ -2,7 +2,7 @@
 const container =
   document.getElementById("single_container");
 
-currentNewsData.forEach((news) => {
+getOrderedNewsData().forEach((news) => {
   const articleHTML = `
     <article class="single_page" data-article-id="${news.id}">
       <a class="single_link" href="detail.html?id=${news.id}&condition=single">
@@ -12,6 +12,9 @@ currentNewsData.forEach((news) => {
           <h2 class="single_title">
             ${news.title}
           </h2>
+          <div class=single_date>
+            ${news.date}
+          </div>
       </a>
 
       <div class="swipe_guide">
@@ -87,7 +90,11 @@ const observer = new IntersectionObserver(
         sessionStorage.getItem("experimentStage") === "browsing" &&
         entry.intersectionRatio >= 0.5
       )   
-      {       
+      { 
+        sessionStorage.setItem(
+          "singleCurrentArticle",
+          articleId
+        );      
         if (!visibleStartTimes.has(articleId)){
           const timeId = setTimeout(() => {
             if (
@@ -204,6 +211,7 @@ function restoreSinglePosition(){
     requestAnimationFrame(() => {
         if (sessionStorage.getItem("browsingStartTime") === null) {
             sessionStorage.setItem("browsingStartTime", Date.now());
+            addLog("device_info", null, getDeviceInfo());
         }
 
         if (!document.hidden) {

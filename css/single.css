@@ -183,6 +183,14 @@ p {
   line-break: strict;
 }
 
+.single_date {
+    text-align: right;
+    font-size: 11px;
+    color: #777777;
+    padding: 5px 0 8px;
+    margin-bottom: 17px;
+}
+
 /* スワイプ案内 */
 
 .swipe_guide{

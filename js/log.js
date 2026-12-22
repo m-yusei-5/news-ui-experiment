@@ -220,3 +220,14 @@ function startSecondBrowsing() {
     // 2回目のニュース画面へ移動
     window.location.replace(pattern[1].ui + ".html");
 }
+
+function getDeviceInfo() {
+    return {
+        screenWidth: window.screen.width,
+        screenHeight: window.screen.height,
+        viewportWidth: window.innerWidth,
+        viewportHeight: window.innerHeight,
+        devicePixelRatio: window.devicePixelRatio,
+        userAgent: navigator.userAgent
+    };
+}

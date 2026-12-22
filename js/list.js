@@ -2,7 +2,7 @@
 const container = document.getElementById("list-container");
 
 //news-date.jsからニュース記事をそれぞれ取り出し、その配置の仕方をarticleHTMLに保存する
-currentNewsData.forEach((news) => {
+getOrderedNewsData().forEach((news) => {
   const articleHTML=`
     <article class="list_page" data-article-id="${news.id}">
       <a class=list_link href="detail.html?id=${news.id}&condition=list">
@@ -281,6 +281,7 @@ function restoreListPosition(){
     requestAnimationFrame(() => {
       if (sessionStorage.getItem("browsingStartTime") === null) {
         sessionStorage.setItem("browsingStartTime", Date.now());
+        addLog("device_info", null, getDeviceInfo());
       }
 
       if (!document.hidden) {
