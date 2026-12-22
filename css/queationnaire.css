@@ -46,6 +46,15 @@ header p {
     transform: translateX(3px);
 }
 
+.alert {
+    font-size: 15px;
+    width: fit-content;
+    line-height: 1.6;
+    margin: 5px auto 30px;
+    color: #444444;
+    transform: translateX(3px);
+}
+
 .questionnaire_option_age {
     display: grid;
     grid-template-columns: 1fr;

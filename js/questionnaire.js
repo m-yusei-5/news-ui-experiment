@@ -35,7 +35,9 @@ answerButton.addEventListener(
             }
         );
 
-        if(hasUnanswered === true){
+        const pilotComment = document.getElementById("pilot_comment").value.trim();
+
+        if(hasUnanswered === true || pilotComment === ""){
             alert("すべての問題に回答してください");
             return;
         }
@@ -81,9 +83,6 @@ answerButton.addEventListener(
             }
         );
         console.log("全問回答済み");
-
-        // 自由記述の回答を取得
-        const pilotComment = document.getElementById("pilot_comment").value;
 
         // 自由記述をログに保存
         addLog(
